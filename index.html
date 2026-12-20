@@ -103,14 +103,29 @@ input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px so
   <div class="note" id="note"></div>
 </main>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-(async () => {
+(() => {
+  // ==== ใส่ค่าจาก Firebase ตรงนี้ ====
+  const firebaseConfig = {
+    apiKey: "ใส่_apiKey",
+    authDomain: "ใส่_authDomain",
+    projectId: "ใส่_projectId",
+    appId: "ใส่_appId"
+  };
+  // ==================================
+
   const TOTAL = 13;
   const $ = id => document.getElementById(id);
   const btnA = $("btnA"), btnB = $("btnB"), nameEl = $("name");
-
-  let db = null, user = null, myId = null;
   let votes = {};
+
+  let myId = localStorage.getItem("voterId");
+  if (!myId) {
+    myId = "v-" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    localStorage.setItem("voterId", myId);
+  }
 
   function render() {
     const entries = Object.entries(votes);
@@ -126,8 +141,8 @@ input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px so
     fillNames($("namesB"), b);
     $("status").textContent = "โหวตแล้ว " + voted + " / " + TOTAL + " คน" +
       (voted >= TOTAL ? " (ครบแล้ว)" : "");
-    if (myId && votes[myId]) {
-      $("note").textContent = "คุณโหวตที่พัก " + votes[myId].choice + " ไว้แล้ว";
+    if (votes[myId]) {
+      $("note").textContent = "คุณโหวตที่พัก " + votes[myId].choice + " ไว้แล้ว (กดอีกครั้งเพื่อเปลี่ยนได้)";
     }
   }
 
@@ -138,12 +153,11 @@ input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px so
   }
 
   async function vote(choice) {
-    if (!db || !myId) return;
     const name = nameEl.value.trim();
     if (!name) { $("note").textContent = "กรุณาใส่ชื่อก่อนโหวต"; nameEl.focus(); return; }
     btnA.disabled = btnB.disabled = true;
     try {
-      await db.doc("votes/" + myId).set({ choice, name, at: Date.now() });
+      await db.collection("votes").doc(myId).set({ choice, name, at: Date.now() });
       $("note").textContent = "บันทึกการโหวตแล้ว";
     } catch (e) {
       $("note").textContent = "บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง";
@@ -155,17 +169,19 @@ input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px so
   btnA.addEventListener("click", () => vote("A"));
   btnB.addEventListener("click", () => vote("B"));
 
-  try {
-    db = await window.claude?.use("db");
-    user = await window.claude?.use("user");
-  } catch (e) {}
-
-  if (!db) {
-    $("status").textContent = "ระบบโหวตยังไม่พร้อมใช้งานในหน้านี้";
+  if (firebaseConfig.projectId.startsWith("ใส่")) {
+    $("status").textContent = "ยังไม่ได้ตั้งค่า Firebase";
     return;
   }
 
-  myId = (await user?.id?.()) || ("guest-" + Math.random().toString(36).slice(2, 10));
+  let db;
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+  } catch (e) {
+    $("status").textContent = "เชื่อมต่อระบบโหวตไม่สำเร็จ";
+    return;
+  }
 
   db.collection("votes").onSnapshot(snap => {
     votes = {};
@@ -173,6 +189,8 @@ input{font:inherit;width:100%;padding:11px 12px;border-radius:10px;border:1px so
     if (votes[myId] && !nameEl.value) nameEl.value = votes[myId].name || "";
     render();
     btnA.disabled = btnB.disabled = false;
+  }, () => {
+    $("status").textContent = "อ่านข้อมูลโหวตไม่ได้ ตรวจการตั้งค่า Firestore";
   });
 })();
 </script>
