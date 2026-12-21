@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทริปญี่ปุ่น 21–26 ก.พ. 2027</title>
+<style>
+:root{
+  --bg:#cfe9fb; --panel:#ffffff; --panel2:#eef7fd; --line:#bcdcf2;
+  --text:#1d2c44; --muted:#5a6f8a;
+  --pink:#e0559a; --pink2:#f0708f; --indigo:#6b6fd6;
+  --g1:#3b82d6; --g2:#d99a10; --ok:#15a37a;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Sarabun","Noto Sans Thai",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;padding:56px 20px 44px;text-align:center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(244,114,182,.35), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(129,140,248,.35), transparent 45%),
+    linear-gradient(160deg,#1a1f3d 0%,#2a1640 60%,#3a1a33 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero .kicker{letter-spacing:.2em;text-transform:uppercase;font-size:.75rem;color:#fff;margin:0 0 10px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.6rem);margin:0 0 10px;line-height:1.2}
+.hero p{color:#fff;opacity:.95;margin:0 auto;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);color:#fff;padding:6px 12px;border-radius:999px;font-size:.85rem}
+.big-btn{display:inline-block;margin-top:20px;background:linear-gradient(90deg,var(--pink),var(--pink2));color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;box-shadow:0 8px 20px rgba(224,85,154,.28)}
+
+/* LAYOUT */
+main{max-width:760px;margin:0 auto;padding:0 16px 56px}
+nav.sticky{position:sticky;top:0;z-index:10;background:rgba(207,233,251,.92);backdrop-filter:blur(8px);margin:0 -16px;padding:10px 16px;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.sticky a{display:inline-block;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:999px;font-size:.88rem;margin-right:4px}
+nav.sticky a:hover{color:var(--text);background:var(--panel2)}
+section{padding-top:28px}
+h2{font-size:1.3rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--pink),var(--indigo))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(42,36,64,.05)}
+.card h3{font-size:1.05rem;margin:0 0 8px}
+.muted{color:var(--muted);font-size:.92rem}
+
+/* GROUPS */
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.group{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--panel);box-shadow:0 2px 10px rgba(42,36,64,.05)}
+.group .label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.group.g1 {border-top:3px solid var(--g1)} .group.g1 .label{color:var(--g1)}
+.group.g2 {border-top:3px solid var(--g2)} .group.g2 .label{color:var(--g2)}
+.group .names{font-size:1.02rem;margin:8px 0 6px;font-weight:600}
+
+/* TIMELINE */
+.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(42,36,64,.06)}
+.day-head{display:flex;align-items:center;gap:14px;padding:14px 18px;background:linear-gradient(90deg,rgba(59,130,214,.10),rgba(120,190,240,.12));border-bottom:1px solid var(--line)}
+.date{min-width:56px;text-align:center;background:#eef7fd;border:1px solid var(--line);border-radius:12px;padding:6px 0}
+.date b{display:block;font-size:1.3rem;line-height:1}
+.date span{font-size:.7rem;color:var(--muted)}
+.day-head h3{margin:0;font-size:1.02rem}
+.day-head .muted{margin:2px 0 0;font-size:.85rem}
+.tl{list-style:none;margin:0;padding:12px 18px 6px}
+.tl li{position:relative;padding:0 0 12px 22px;font-size:.95rem}
+.tl li::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--indigo)}
+.tl li::after{content:"";position:absolute;left:8px;top:18px;bottom:-4px;width:1px;background:var(--line)}
+.tl li:last-child::after{display:none}
+.tl .t{color:var(--pink);font-weight:700;margin-right:8px;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.tag.g1{background:rgba(59,130,214,.12);color:var(--g1)}
+.tag.g2{background:rgba(217,154,16,.14);color:#9a6a05}
+.tag.all{background:rgba(21,163,122,.12);color:var(--ok)}
+.note{margin:6px 18px 16px;padding:10px 14px;border-radius:10px;background:rgba(251,191,36,.08);border-left:3px solid var(--g2);font-size:.88rem}
+.note.ok{background:rgba(52,211,153,.08);border-left-color:var(--ok)}
+
+/* TICKETS */
+.tickets{display:grid;gap:12px}
+.ticket{display:grid;grid-template-columns:1fr auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 2px 10px rgba(42,36,64,.06)}
+.ticket .main{padding:16px 18px}
+.ticket .stub{padding:16px 18px;border-left:2px dashed var(--line);min-width:150px;text-align:center;background:var(--panel2)}
+.route{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:700}
+.route .arrow{color:var(--pink)}
+.ticket .meta{font-size:.88rem;color:var(--muted);margin-top:4px}
+.pnr{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;letter-spacing:.12em;color:var(--text);background:#fff;border:1px dashed var(--line);border-radius:8px;padding:4px 8px;display:inline-block;margin-top:4px}
+.stub .lbl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.ticket .pax{font-size:.85rem;color:var(--muted);margin-top:6px}
+@media (max-width:520px){.ticket{grid-template-columns:1fr}.ticket .stub{border-left:0;border-top:2px dashed var(--line)}}
+.flight-group{margin-bottom:18px}
+.flight-group h3{font-size:1rem;margin:0 0 10px;color:var(--muted);font-weight:600}
+
+/* HOTELS */
+.hotels{display:grid;gap:12px}
+.hotel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;gap:14px;box-shadow:0 2px 10px rgba(42,36,64,.05)}
+.hotel .ico{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(244,114,182,.25),rgba(129,140,248,.25));display:grid;place-items:center;font-size:1.3rem}
+.hotel h3{margin:0 0 2px;font-size:1.02rem}
+.hotel .dates{color:var(--pink);font-weight:600;font-size:.9rem}
+.hotel .meta{color:var(--muted);font-size:.88rem;margin-top:4px}
+.hotel .pill{display:inline-block;font-size:.75rem;padding:2px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);margin-top:6px;margin-right:4px}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(42,36,64,.05)}
+.gallery img{width:100%;display:block;transition:transform .3s}
+.gallery figure:hover img{transform:scale(1.02)}
+.gallery figcaption{font-size:.82rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
+@media (max-width:520px){.gallery{grid-template-columns:1fr}}
+
+/* CHECKLIST */
+.check{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check label{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:.95rem}
+.check input{width:18px;height:18px;accent-color:var(--pink);flex:none}
+.check input:checked + span{text-decoration:line-through;color:var(--muted)}
+.progress{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--indigo));transition:width .3s}
+
+.scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.scenes figure{margin:0;border-radius:14px;overflow:hidden;position:relative;background:var(--panel);border:1px solid var(--line)}
+.scenes figure.wide{grid-column:1 / -1}
+.scenes img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .4s}
+.scenes figure.wide img{height:260px}
+.scenes figure:hover img{transform:scale(1.04)}
+.scenes figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:.85rem;color:#fff}
+@media (max-width:520px){.scenes{grid-template-columns:1fr}.scenes img{height:180px}}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:36px}
+
+.hero{background-image:linear-gradient(180deg,rgba(40,120,200,.55) 0%,rgba(30,90,170,.8) 100%),url("scenes/chureito-pagoda.jpg");background-size:cover;background-position:center}
+.day-photo{height:150px;background-size:cover;background-position:center;border-bottom:1px solid var(--line)}
+.day-photo{position:relative}
+@media (max-width:520px){.day-photo{height:120px}}
+
+body{background:linear-gradient(rgba(207,233,251,.88),rgba(207,233,251,.92)),url("scenes/background-fuji.jpg") center/cover fixed no-repeat #cfe9fb}
+nav.sticky{background:rgba(207,233,251,.9)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="kicker">Japan · 2027</p>
+  <h1>ทริปญี่ปุ่น 21–26 ก.พ.</h1>
+  <p>โตเกียว · ฟูจิ คาวากูจิโกะ · โอชิโนะฮักไค · กาลายูซาวะ · คามาคูระ</p>
+  <div class="chips">
+    <span class="chip">🗓 6 วัน 5 คืน</span>
+    <span class="chip">👥 13 คน 2 กลุ่ม</span>
+    <span class="chip">✈️ บิน VZ Thai Vietjet</span>
+  </div>
+  <a class="big-btn" href="ใส่ลิงก์โฟลเดอร์_GOOGLE_DRIVE_ที่นี่">📁 โฟลเดอร์เอกสารทั้งหมด</a>
+</header>
+
+<main>
+  <nav class="sticky">
+    <a href="#people">กลุ่ม</a>
+    <a href="#plan">แผนรายวัน</a>
+    <a href="#flights">ตั๋ว</a>
+    <a href="#hotels">ที่พัก</a>
+    <a href="#proof">หลักฐานจอง</a>
+    <a href="#cost">หารค่าที่พัก</a>
+    <a href="#prep">เตรียมตัว</a>
+  </nav>
+
+  <section id="people">
+    <h2>ใครไปกลุ่มไหน</h2>
+    <div class="groups">
+      <div class="group g1">
+        <div class="label">กลุ่ม 1 · 6 คน</div>
+        <div class="names">โฟม · เจ็ด · ติง · พี่มิ้น · ฟิล์ม · แบงค์</div>
+        <p class="muted">ถึงนาริตะ 21 ก.พ. บ่าย · กลับ 26 ก.พ. บ่าย</p>
+      </div>
+      <div class="group g2">
+        <div class="label">กลุ่ม 2 · 7 คน</div>
+        <div class="names">ตี๋ · แคท · มาย · ฝน · บอล · บิ๊ก · นุ่น</div>
+        <p class="muted">ออกจากไทย 21 ก.พ. ดึก · ถึงโตเกียว 22 ก.พ. เช้า · กลับ 26 ก.พ. เช้า</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="plan">
+    <h2>แผนรายวัน</h2>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/shinjuku-night.jpg')"></div>
+      <div class="day-head"><div class="date"><b>21</b><span>ก.พ. อา.</span></div><div><h3>ถึงญี่ปุ่น + เดินชินจูกุ</h3><p class="muted">กลุ่ม 1 ถึงก่อน กลุ่ม 2 ยังอยู่บนเครื่อง</p></div></div>
+      <ul class="tl">
+        <li><span class="t">17:00</span><span class="tag g1">กลุ่ม 1</span>ถึงนาริตะ ผ่านตม. รับกระเป๋า ซื้อ Suica/ซิม</li>
+        <li><span class="t">18:00</span><span class="tag g1">กลุ่ม 1</span>นั่ง N'EX เข้าชินจูกุ (ราว 80 นาที)</li>
+        <li><span class="t">19:30</span><span class="tag g1">กลุ่ม 1</span>เช็กอิน LiveMax Shinjuku Kabukicho</li>
+        <li><span class="t">20:00</span><span class="tag g1">กลุ่ม 1</span>เดินชินจูกุ คาบูกิโจ โอโมอิเดะโยโกโจ ช้อปปิ้ง</li>
+        <li><span class="t">23:00</span><span class="tag g2">กลุ่ม 2</span>เครื่องออกจากไทย</li>
+      </ul>
+    </article>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/fuji-kawaguchiko.jpg')"></div>
+      <div class="day-head"><div class="date"><b>22</b><span>ก.พ. จ.</span></div><div><h3>ฟูจิ คาวากูจิโกะ · นอน 1 คืน</h3><p class="muted">วิวภูเขาไฟฟูจิและทะเลสาบ</p></div></div>
+      <ul class="tl">
+        <li><span class="t">08:00</span><span class="tag g2">กลุ่ม 2</span>ถึงนาริตะ แลก Tokyo Wide Pass และจองที่นั่ง Fuji Excursion</li>
+        <li><span class="t">08:30</span><span class="tag g1">กลุ่ม 1</span>รถบัสด่วนหรือรถไฟ Fuji Excursion จากชินจูกุ (ราว 2 ชม.)</li>
+        <li><span class="t">11:00</span><span class="tag g1">กลุ่ม 1</span>ถึงคาวากูจิโกะ ฝากกระเป๋า นั่ง Retro Bus รอบทะเลสาบ</li>
+        <li><span class="t">12:30</span>อาหารกลางวัน โฮโตะ (บะหมี่ซุปมิโซะ)</li>
+        <li><span class="t">14:00</span>กระเช้า Kachi Kachi Ropeway หรือเดินริมทะเลสาบ</li>
+        <li><span class="t">~14:00</span><span class="tag g2">กลุ่ม 2</span>ถึงคาวากูจิโกะ แล้วไปรวมกลุ่ม 1 ที่ทะเลสาบ</li>
+        <li><span class="t">16:30</span>เช็กอิน Rakuten STAY · ซื้ออาหารเย็น</li>
+        <li><span class="t">18:00</span>มื้อเย็นรวมกลุ่ม พักผ่อน/ออนเซ็น ตื่นเช้ามืดถ่ายภาพฟูจิ</li>
+      </ul>
+      <p class="note">ฟูจิมักถูกเมฆบังตอนบ่าย ช่วงเช้ามืดฟ้าเปิดกว่า</p>
+    </article>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/oshino-hakkai.jpg')"></div>
+      <div class="day-head"><div class="date"><b>23</b><span>ก.พ. อ.</span></div><div><h3>โอชิโนะฮักไค + เจดีย์ชูเรโต → อุเอโนะ</h3><p class="muted">วันหยุดราชการ คนเยอะ ควรออกเช้า</p></div></div>
+      <ul class="tl">
+        <li><span class="t">07:00</span>ถ่ายฟูจิตอนเช้า เช็กเอาต์</li>
+        <li><span class="t">08:30</span>รถบัสจากสถานีคาวากูจิโกะไปโอชิโนะฮักไค (30–40 นาที)</li>
+        <li><span class="t">09:30</span>เดินชม 8 บ่อน้ำใส ชิมโงะ/โซบะ</li>
+        <li><span class="t">12:30</span>รถบัสกลับคาวากูจิโกะ อาหารกลางวัน ซื้อของฝาก</li>
+        <li><span class="t">14:00</span>เจดีย์ชูเรโต ขึ้นบันได ~400 ขั้น ถ่ายวิวฟูจิ</li>
+        <li><span class="t">16:00</span>นั่งรถไฟกลับชินจูกุ (ราว 2–2.5 ชม.)</li>
+        <li><span class="t">18:30</span>ถึงชินจูกุ ต่อ JR Yamanote ไปอุเอโนะ เช็กอิน APA</li>
+        <li><span class="t">19:30</span>อาเมโยโกะ ตลาดข้างทาง ของกินและมื้อเย็น</li>
+      </ul>
+    </article>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/gala-yuzawa.jpg')"></div>
+      <div class="day-head"><div class="date"><b>24</b><span>ก.พ. พ.</span></div><div><h3>กาลายูซาวะ ทั้งวัน</h3><p class="muted">กีฬาหิมะ ลานเลื่อน และวิวหิมะ</p></div></div>
+      <ul class="tl">
+        <li><span class="t">07:00</span>ออกจากอุเอโนะ ซื้อข้าวกล่องที่สถานี</li>
+        <li><span class="t">08:00</span>ชินคันเซ็นสายโจเอ็ตสึไปสถานี Gala Yuzawa (ราว 75–80 นาที)</li>
+        <li><span class="t">10:00</span>เช่าอุปกรณ์สกี/สโนว์บอร์ด หรือเล่นลานเลื่อนหิมะ</li>
+        <li><span class="t">12:30</span>อาหารกลางวัน</li>
+        <li><span class="t">15:30</span>ล็อกเกอร์เก็บของ Ponshukan ชิมสาเกท้องถิ่น</li>
+        <li><span class="t">17:30</span>ชินคันเซ็นกลับอุเอโนะ</li>
+      </ul>
+      <p class="note">เตรียมถุงมือกันน้ำ แว่นกันแดด เสื้อกันน้ำ และเช็กตารางชินคันเซ็นก่อนไป</p>
+    </article>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/kamakura-buddha.jpg')"></div>
+      <div class="day-head"><div class="date"><b>25</b><span>ก.พ. พฤ.</span></div><div><h3>อาซากุสะ → คามาคูระ ทั้งกลุ่ม</h3><p class="muted">วัดเก่า พระใหญ่ และชายหาด</p></div></div>
+      <ul class="tl">
+        <li><span class="t">08:00</span><span class="tag all">ทั้งกลุ่ม</span>เช็กเอาต์จากอุเอโนะ ฝากกระเป๋าไว้ที่สถานี</li>
+        <li><span class="t">09:00</span><span class="tag all">ทั้งกลุ่ม</span>วัดเซ็นโซจิ + ประตูคามินาริมง ย่านอาซากุสะ</li>
+        <li><span class="t">11:00</span><span class="tag all">ทั้งกลุ่ม</span>นั่ง JR หรือรถไฟไปคามาคูระ (ราว 1 ชม. 30 นาที)</li>
+        <li><span class="t">12:30</span><span class="tag all">ทั้งกลุ่ม</span>กินข้าวกลางวัน ชิราสึโดนบุริ หรือของทะเล</li>
+        <li><span class="t">13:30</span><span class="tag all">ทั้งกลุ่ม</span>ไหว้ไดบุตสึ (พระใหญ่คามาคูระ) และวัดฮาเสะเดระ</li>
+        <li><span class="t">15:30</span><span class="tag all">ทั้งกลุ่ม</span>เดินถนนโคมาจิโดริ ชายหาดคามาคูระ ซื้อของฝาก</li>
+        <li><span class="t">17:30</span><span class="tag all">ทั้งกลุ่ม</span>นั่งรถไฟกลับโตเกียว</li>
+        <li><span class="t">19:00</span><span class="tag g1">กลุ่ม 1</span>ถึงชินจูกุ เช็กอิน Tokyo Plaza Hotel</li>
+        <li><span class="t">19:00</span><span class="tag g2">กลุ่ม 2</span>ช้อปปิ้งและมื้อเย็นที่ชินจูกุหรือชิบูยะ</li>
+        <li><span class="t">21:30</span><span class="tag g2">กลุ่ม 2</span>นั่ง N'EX หรือ Keisei ไปนาริตะ เช็กอิน Narita Tobu</li>
+      </ul>
+      <p class="note">กลุ่ม 2 ต้องเช็กเวลารถรับส่งของโรงแรมตอนเช้า ให้ถึงสนามบินก่อน 06:00</p>
+    </article>
+
+    <article class="day">
+      <div class="day-photo" style="background-image:url('scenes/meiji-jingu.jpg')"></div>
+      <div class="day-head"><div class="date"><b>26</b><span>ก.พ. ศ.</span></div><div><h3>กลับบ้าน</h3><p class="muted">กลุ่ม 2 บินเช้า · กลุ่ม 1 เที่ยวชินจูกุก่อนบินบ่าย</p></div></div>
+      <ul class="tl">
+        <li><span class="t">05:30</span><span class="tag g2">กลุ่ม 2</span>รถรับส่งไปสนามบินนาริตะ</li>
+        <li><span class="t">06:00</span><span class="tag g2">กลุ่ม 2</span>ถึงสนามบิน เช็กอิน/ส่งกระเป๋า</li>
+        <li><span class="t">08:55</span><span class="tag g2">กลุ่ม 2</span><b>เครื่องออกจากนาริตะ</b></li>
+        <li><span class="t">08:00</span><span class="tag g1">กลุ่ม 1</span>เช็กเอาต์ ฝากกระเป๋า ไปฮาราจูกุด้วย JR Yamanote</li>
+        <li><span class="t">08:30</span><span class="tag g1">กลุ่ม 1</span>ศาลเจ้าเมจิ ทางเดินป่าในเมืองเงียบสบาย</li>
+        <li><span class="t">10:30</span><span class="tag g1">กลุ่ม 1</span>ถนนทาเคชิตะ เครปและแฟชั่นวัยรุ่น → ถนนโอโมเตะซันโดะ</li>
+        <li><span class="t">12:30</span><span class="tag g1">กลุ่ม 1</span>อาหารกลางวันแถวชินจูกุ</li>
+        <li><span class="t">13:30</span><span class="tag g1">กลุ่ม 1</span>ซื้อของฝากชิ้นสุดท้าย รับกระเป๋า</li>
+        <li><span class="t">14:30</span><span class="tag g1">กลุ่ม 1</span>นั่ง N'EX ไปนาริตะ (ราว 80 นาที)</li>
+        <li><span class="t">16:00</span><span class="tag g1">กลุ่ม 1</span>ถึงสนามบิน เช็กอิน/ส่งกระเป๋า</li>
+        <li><span class="t">18:30</span><span class="tag g1">กลุ่ม 1</span><b>เครื่องออกจากนาริตะ</b></li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="flights">
+    <h2>ตั๋วเครื่องบิน</h2>
+    <div class="flight-group">
+      <h3>✈️ ขาไป</h3>
+      <div class="tickets">
+        <div class="ticket"><div class="main"><div class="route">BKK <span class="arrow">→</span> NRT</div><div class="meta">อา. 21 ก.พ. 09:30 → 17:30 · VZ 832 · บินตรง</div><div class="pnr">Q4EC63</div> <span class="muted">2 คน</span><div class="pnr">5GUAQ5</div> <span class="muted">4 คน</span></div><div class="stub"><div class="lbl">เที่ยวบิน</div><b>VZ 832</b><div class="muted">6 คน</div></div></div>
+        <div class="ticket"><div class="main"><div class="route">BKK <span class="arrow">→</span> NRT</div><div class="meta">อา. 21 ก.พ. 23:55 → จ. 22 ก.พ. 07:55 · VZ 830 · บินตรง</div><div class="pnr">HVYMK7</div> <span class="muted">1 คน</span><div class="pnr">9DVR35</div> <span class="muted">4 คน</span></div><div class="stub"><div class="lbl">เที่ยวบิน</div><b>VZ 830</b><div class="muted">5 คน</div></div></div>
+      </div>
+    </div>
+    <div class="flight-group">
+      <h3>🛬 ขากลับ</h3>
+      <div class="tickets">
+        <div class="ticket"><div class="main"><div class="route">NRT <span class="arrow">→</span> BKK</div><div class="meta">ศ. 26 ก.พ. 08:55 → 14:30 · VZ 831 · บินตรง</div><div class="pnr">DJJ6ZG</div> <span class="muted">1 คน</span><div class="pnr">4ND4XC</div> <span class="muted">4 คน</span><div class="pnr">QHG6R8</div> <span class="muted">2 คน</span></div><div class="stub"><div class="lbl">เที่ยวบิน</div><b>VZ 831</b><div class="muted">7 คน</div></div></div>
+        <div class="ticket"><div class="main"><div class="route">NRT <span class="arrow">→</span> BKK</div><div class="meta">ศ. 26 ก.พ. 18:30 → ส. 27 ก.พ. 00:05 · VZ 833 · บินตรง</div><div class="pnr">M7AB9Q</div> <span class="muted">2 คน</span><div class="pnr">CPYCDC</div> <div class="pnr">QQY5JW</div> <span class="muted">2 คน</span></div><div class="stub"><div class="lbl">เที่ยวบิน</div><b>VZ 833</b><div class="muted">4 คน</div></div></div>
+      </div>
+      <p class="note">⚠️ กลุ่ม 1 มี 6 คนแล้ว แต่ตั๋วขากลับ VZ 833 มีแค่ 4 ที่นั่ง ต้องเช็กว่าฟิล์มและแบงค์มีตั๋วขากลับแล้วหรือยัง</p>
+      <p class="note ok">สัมภาระ: ถือขึ้นเครื่องได้ 1 ชิ้น 7 kg ไม่รวมกระเป๋าโหลด ถ้าจะโหลดให้ซื้อล่วงหน้าด้วย PNR ขาไปถึงสนามบินก่อนเครื่องออกอย่างน้อย 3 ชม.</p>
+    </div>
+  </section>
+
+  <section id="hotels">
+    <h2>ที่พัก</h2>
+    <div class="hotels">
+      <div class="hotel"><div class="ico">🏙️</div><div><h3>Hotel LiveMax Shinjuku Kabukicho</h3><div class="dates">21 → 22 ก.พ. · 1 คืน</div><div class="meta">กลุ่ม 1 · ห้อง Single ×4 · เข้า 15:00 · ออก 10:00</div><span class="pill">การจอง 2041749676</span><div class="meta">ห้อง Single 2 ห้องต้องนอน 2 คน ให้ยืนยันกับโรงแรม</div></div></div>
+      <div class="hotel"><div class="ico">🏡</div><div><h3>Rakuten STAY Fuji Kawaguchiko Station</h3><div class="dates">22 → 23 ก.พ. · 1 คืน</div><div class="meta">ทั้งกลุ่ม 13 คน · Japanese Modern Villa · จองผ่าน Booking.com</div><span class="pill">ยืนยันแล้ว</span></div></div>
+      <div class="hotel"><div class="ico">🛏️</div><div><h3>APA Hotel Ueno Ekikita</h3><div class="dates">23 → 25 ก.พ. · 2 คืน</div><div class="meta">ทั้งกลุ่ม 13 คน · Double Non-Smoking ×6 · ไม่รวมอาหารเช้า</div><div class="meta">เช็กอิน 15:00 · เช็กเอาต์ 25 ก.พ. ก่อน 12:00</div><span class="pill">ยืนยันแล้ว</span></div></div>
+      <div class="hotel"><div class="ico">🌃</div><div><h3>Tokyo Plaza Hotel</h3><div class="dates">25 ก.พ. · 1 คืน</div><div class="meta">กลุ่ม 1 · 1 ห้อง 4 คน · เช็กอิน 15:00</div><span class="pill">⚠️ ต้องเพิ่มห้องให้ 6 คน</span></div></div>
+      <div class="hotel"><div class="ico">🛫</div><div><h3>Narita Tobu Hotel Airport</h3><div class="dates">25 → 26 ก.พ. · 1 คืน</div><div class="meta">กลุ่ม 2 · 3 ห้อง 7 คน · เช็กอิน 15:00 · เช็กเอาต์ ก่อน 11:00</div><span class="pill">ใกล้สนามบิน</span></div></div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>หลักฐานการจอง</h2>
+    <div class="gallery">
+      <figure><img src="bookings/flight-vz832-c8hzwa-phuttipong.jpg" alt="VZ 832 · 21 ก.พ. · C8HZWA" loading="lazy"><figcaption>VZ 832 · 21 ก.พ. · C8HZWA</figcaption></figure>
+      <figure><img src="bookings/flight-vz832-nnrzjs-sirinun.jpg" alt="VZ 832 · 21 ก.พ. · NNRZJS" loading="lazy"><figcaption>VZ 832 · 21 ก.พ. · NNRZJS</figcaption></figure>
+      <figure><img src="bookings/flight-vz833-pu599r-phuttipong.jpg" alt="VZ 833 · 26 ก.พ. · PU599R" loading="lazy"><figcaption>VZ 833 · 26 ก.พ. · PU599R</figcaption></figure>
+      <figure><img src="bookings/flight-vz833-c4cm3p-sirinun.jpg" alt="VZ 833 · 26 ก.พ. · C4CM3P" loading="lazy"><figcaption>VZ 833 · 26 ก.พ. · C4CM3P</figcaption></figure>
+      <figure><img src="bookings/flight-vz832-q4ec63.jpg" alt="VZ 832 Q4EC63" loading="lazy"><figcaption>VZ 832 · 21 ก.พ. · Q4EC63</figcaption></figure>
+      <figure><img src="bookings/flight-vz832-5guaq5.jpg" alt="VZ 832 5GUAQ5" loading="lazy"><figcaption>VZ 832 · 21 ก.พ. · 5GUAQ5</figcaption></figure>
+      <figure><img src="bookings/flight-vz830-hvymk7.jpg" alt="VZ 830 HVYMK7" loading="lazy"><figcaption>VZ 830 · 21 ก.พ. · HVYMK7</figcaption></figure>
+      <figure><img src="bookings/flight-vz830-9dvr35.jpg" alt="VZ 830 9DVR35" loading="lazy"><figcaption>VZ 830 · 21 ก.พ. · 9DVR35</figcaption></figure>
+      <figure><img src="bookings/flight-vz831-djj6zg.jpg" alt="VZ 831 DJJ6ZG" loading="lazy"><figcaption>VZ 831 · 26 ก.พ. · DJJ6ZG</figcaption></figure>
+      <figure><img src="bookings/flight-vz831-qhg6r8.jpg" alt="VZ 831 QHG6R8" loading="lazy"><figcaption>VZ 831 · 26 ก.พ. · QHG6R8</figcaption></figure>
+      <figure><img src="bookings/flight-vz831-4nd4xc.jpg" alt="VZ 831 4ND4XC" loading="lazy"><figcaption>VZ 831 · 26 ก.พ. · 4ND4XC</figcaption></figure>
+      <figure><img src="bookings/flight-vz833-m7ab9q.jpg" alt="VZ 833 M7AB9Q" loading="lazy"><figcaption>VZ 833 · 26 ก.พ. · M7AB9Q</figcaption></figure>
+      <figure><img src="bookings/flight-vz833-cpycdc-qqy5jw.jpg" alt="VZ 833 CPYCDC QQY5JW" loading="lazy"><figcaption>VZ 833 · 26 ก.พ. · CPYCDC / QQY5JW</figcaption></figure>
+      <figure><img src="bookings/hotel-livemax-booking.jpg" alt="LiveMax" loading="lazy"><figcaption>LiveMax Shinjuku · 21 ก.พ.</figcaption></figure>
+      <figure><img src="bookings/hotel-livemax-guests.jpg" alt="LiveMax ผู้เข้าพัก" loading="lazy"><figcaption>LiveMax · ข้อมูลผู้เข้าพัก</figcaption></figure>
+      <figure><img src="bookings/hotel-rakuten-stay.jpg" alt="Rakuten STAY" loading="lazy"><figcaption>Rakuten STAY Fuji · 22 ก.พ.</figcaption></figure>
+      <figure><img src="bookings/hotel-apa-details.jpg" alt="APA" loading="lazy"><figcaption>APA Ueno Ekikita · 23–25 ก.พ.</figcaption></figure>
+      <figure><img src="bookings/hotel-narita-tobu.jpg" alt="Narita Tobu" loading="lazy"><figcaption>Narita Tobu · 25 ก.พ.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="cost">
+    <h2>หารค่าที่พัก</h2>
+    <p class="muted" style="margin:-6px 0 14px">อัปเดตล่าสุด · เพิ่มแบงค์และฟิล์มเข้ากลุ่ม 1 · ฝนสำรองจ่ายค่าที่พักทั้งหมดแล้ว ยอดรวม ฿81,854</p>
+
+    <div class="card">
+      <h3>ค่าที่พักแต่ละแห่ง</h3>
+      <table>
+        <tr><th>วัน</th><th>ที่พัก</th><th>ผู้พัก</th><th>ยอดรวม</th><th>หารคนละ</th></tr>
+        <tr><td>21 ก.พ.</td><td>LiveMax Shinjuku-Kabukicho</td><td>8 คน</td><td>฿6,600</td><td><b>฿825</b></td></tr>
+        <tr><td>22 ก.พ.</td><td>New Open Fuji</td><td>13 คน</td><td>฿16,200</td><td><b>฿1,246</b></td></tr>
+        <tr><td>23–24 ก.พ.</td><td>APA Hotel Ueno Ekikita</td><td>13 คน</td><td>฿45,812</td><td><b>฿3,524</b></td></tr>
+        <tr><td>25 ก.พ.</td><td>LiveMax Asakusa Ekimae (กลุ่ม 1)</td><td>6 คน</td><td>฿7,130</td><td><b>฿1,188</b></td></tr>
+        <tr><td>25 ก.พ.</td><td>Narita Tobu Hotel Airport (กลุ่ม 2)</td><td>7 คน</td><td>฿6,112</td><td><b>฿873</b></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>ยอดที่แต่ละคนต้องโอนให้ฝน</h3>
+      <table>
+        <tr><th>ชื่อ</th><th>21</th><th>22</th><th>23–24</th><th>25</th><th>รวม</th></tr>
+        <tr><td>ฟิล์ม · แบงค์ · เจ็ด · โฟม · พี่มิ้น · ติง (คนละ)</td><td>825</td><td>1,246</td><td>3,524</td><td>1,188</td><td><b>฿6,783</b></td></tr>
+        <tr><td>ตี · แคท (คนละ)</td><td>825</td><td>1,246</td><td>3,524</td><td>873</td><td><b>฿6,468</b></td></tr>
+        <tr><td>มาย · บอล · บิ๊ก · นุ่น (คนละ)</td><td>–</td><td>1,246</td><td>3,524</td><td>873</td><td><b>฿5,643</b></td></tr>
+        <tr><td>ฝน</td><td>–</td><td>1,246</td><td>3,524</td><td>873</td><td>ฝนสำรองจ่าย ไม่ต้องโอน</td></tr>
+      </table>
+      <p class="note ok" style="margin:14px 0 0">รวมที่ทุกคนต้องโอนให้ฝน <b>฿76,206</b> (ตัวเลขปัดเป็นบาท ยอดรวมอาจต่างจากค่าที่พักจริงเล็กน้อย)</p>
+    </div>
+
+    <div class="note">ยังไม่รวมภาษีที่พักที่จ่ายหน้าเคาน์เตอร์ตอนเช็กอิน</div>
+    <div class="warn">⚠️ ที่พักวันที่ 25 ก.พ. กลุ่ม 1 ตอนนี้เป็น LiveMax Asakusa Ekimae แต่หน้าแผนและหน้าที่พักยังเขียนเป็น Tokyo Plaza และวันที่ 22 ยังเป็น Rakuten STAY ต้องอัปเดตให้ตรงกัน</div>
+    <div class="warn">⚠️ ให้ยืนยันห้องกับโรงแรม: LiveMax Shinjuku 21 ก.พ. ต้องรับ 8 คน · New Open Fuji 13 คน · APA 13 คน · LiveMax Asakusa 6 คน</div>
+  </section>
+
+  <section id="prep">
+    <h2>เตรียมตัว</h2>
+    <div class="card">
+      <div class="progress"><div id="bar"></div></div>
+      <ul class="check">
+        <li><label><input type="checkbox"><span>พาสปอร์ต และวีซ่า (ถ้าต้องใช้)</span></label></li>
+        <li><label><input type="checkbox"><span>ลงทะเบียน Visit Japan Web ก่อนเข้าเมือง</span></label></li>
+        <li><label><input type="checkbox"><span>แลก Tokyo Wide Pass ที่ JR East Travel Service Center (ใช้ 22–24 ก.พ.)</span></label></li>
+        <li><label><input type="checkbox"><span>ซื้อ Suica/PASMO หรือเตรียม eSIM</span></label></li>
+        <li><label><input type="checkbox"><span>เสื้อกันหนาว ฮีทเทค ถุงมือ หมวก รองเท้ากันลื่น</span></label></li>
+        <li><label><input type="checkbox"><span>ประกันการเดินทาง</span></label></li>
+        <li><label><input type="checkbox"><span>ฟิล์มและแบงค์: เช็กตั๋วขากลับ VZ 833</span></label></li>
+      </ul>
+      <p class="muted" style="margin:12px 0 0">การติ๊กของแต่ละคนเก็บไว้เฉพาะในเครื่องนั้น</p>
+    </div>
+    <div class="note">⚠️ 23 ก.พ. เป็นวันหยุดราชการ คนเยอะ รถไฟและรถบัสอาจเปลี่ยน เช็กอีกครั้งด้วย Navitime หรือ Google Maps ก่อนออกเดินทาง</div>
+  </section>
+
+  <footer>เวลา ราคา และตารางรถไฟเป็นค่าประมาณ ตรวจสอบก่อนเดินทางเสมอ</footer>
+</main>
+
+<script>
+(() => {
+  const KEY = "japan-checklist";
+  const boxes = [...document.querySelectorAll('.check input[type=checkbox]')];
+  const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+  const bar = document.getElementById("bar");
+  function update() {
+    const done = boxes.filter(b => b.checked).length;
+    bar.style.width = (done / boxes.length * 100) + "%";
+    localStorage.setItem(KEY, JSON.stringify(boxes.map(b => b.checked)));
+  }
+  boxes.forEach((b, i) => { if (saved[i]) b.checked = true; b.addEventListener("change", update); });
+  update();
+})();
+</script>
+</body>
+</html>
